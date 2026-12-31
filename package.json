@@ -1,0 +1,6 @@
+{"name":"cosmos-explorer","version":"1.0.0","description":"3D space explorer for science students","main":"main.js","author":"Cosmos Explorer",
+"scripts":{"start":"node copy.js && electron .","dist":"node copy.js && electron-builder --win --publish never"},
+"dependencies":{},
+"devDependencies":{"three":"0.160.0","electron":"31.7.7","electron-builder":"24.13.3"},
+"build":{"appId":"edu.cosmos.explorer","productName":"Cosmos Explorer","files":["main.js","src/**"],"win":{"target":["nsis","portable"]},
+"nsis":{"artifactName":"CosmosExplorer-Setup.exe"},"portable":{"artifactName":"CosmosExplorer-Portable.exe"}}}

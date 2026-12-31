@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cosmos Explorer</title><style>
+body{margin:0;overflow:hidden;background:#000;color:#e8eefc;font:15px/1.6 "Segoe UI",sans-serif}
+.lb{position:fixed;transform:translate(10px,-50%);pointer-events:none;font-size:12px;text-shadow:0 0 4px #000;white-space:nowrap}
+#go{position:fixed;top:16px;left:16px;background:#0b1430;color:inherit;border:1px solid #33457a;padding:8px}
+#hint{position:fixed;bottom:14px;left:16px;color:#9fb0d8}
+#panel{position:fixed;top:0;right:0;bottom:0;width:340px;padding:32px 28px;overflow:auto;background:rgba(6,11,28,.82);backdrop-filter:blur(14px);border-left:1px solid #2a3a6b}
+#panel{z-index:2}#study{position:fixed;inset:0;z-index:5;background:#050a1a;overflow:auto;padding:20px 28px}#study[hidden]{display:none}#study button{margin:0 6px 8px 0}#study button.on{background:#2a3a6b}#study canvas{display:block;max-width:100%;margin:10px 0}#study input{width:min(640px,100%)}#study p,#study li{max-width:70ch}#open{position:fixed;top:16px;left:180px;background:#0b1430;padding:7px 16px}#panel[hidden]{display:none}h1{font:400 34px/1.15 Georgia,serif;margin:12px 0 4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;border-block:1px solid #2a3a6b;padding:14px 0}dt{color:#8fa3d6}dd{margin:0}
+button{background:none;border:1px solid #47598f;color:inherit;padding:4px 14px;cursor:pointer}
+</style>
+<script>addEventListener('error',e=>{const d=document.createElement('pre');d.style.cssText='position:fixed;left:16px;top:70px;z-index:9;color:#ff8a8a;white-space:pre-wrap';d.textContent='Error: '+(e.message||'could not load '+e.target.src);document.body.append(d)},true)</script><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script></head><body>
+<select id="go" aria-label="Travel to"><option value="">Travel to…</option></select>
+<div id="hint">Scroll to travel, drag to look around, click an object for details. Sizes are not to scale.</div>
+<aside id="panel" hidden><button id="close">Close</button><h1></h1><div id="type"></div><p id="about"></p><dl></dl><p id="fact"></p></aside>
+<button id="open">Study</button><div id="study" hidden></div><script type="module" src="app.js"></script><script type="module" src="study.js"></script></body></html>
